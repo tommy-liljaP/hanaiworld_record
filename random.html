@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランダムな回へ移動</title>
+</head>
+<body>
+<p>移動中…</p>
+<script>
+const BASE = "https://tommy-liljap.github.io/hanaiworld_database/";
+
+// 実在するIDだけを並べる（連番ならこう作れます）
+const ids = [
+  ...Array.from({ length: 84 }, (_, i) => "ep-" + (i + 1)), // ep-1〜ep-84
+  "sp-01", "sp-02"                                           // 特別回など実在するものだけ
+];
+
+// 直前と同じものが連続しないようにする
+let last = null;
+try { last = localStorage.getItem("lastId"); } catch (e) {}
+let pick;
+do {
+  pick = ids[Math.floor(Math.random() * ids.length)];
+} while (pick === last && ids.length > 1);
+try { localStorage.setItem("lastId", pick); } catch (e) {}
+
+location.replace(BASE + "#" + pick);
+</script>
+</body>
+</html>
